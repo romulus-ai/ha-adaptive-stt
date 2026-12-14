@@ -1,0 +1,13 @@
+{
+  "domain": "adaptive_stt",
+  "name": "Adaptive STT",
+  "codeowners": ["@romulus-ai"],
+  "config_flow": true,
+  "dependencies": ["stt"],
+  "documentation": "https://github.com/romulus-ai/ha-adaptive-stt",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/romulus-ai/ha-adaptive-stt/issues",
+  "requirements": ["numpy>=1.26.0"],
+  "version": "0.1.0"
+}

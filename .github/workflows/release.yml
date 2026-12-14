@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: Publish release
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the tag matches the manifest
+        run: |
+          version="$(jq -r .version custom_components/adaptive_stt/manifest.json)"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match version ${version} in manifest.json"
+            exit 1
+          fi
+          echo "VERSION=${version}" >> "${GITHUB_ENV}"
+
+      - name: Build the archive
+        run: |
+          cd custom_components/adaptive_stt
+          zip -r "${RUNNER_TEMP}/adaptive_stt.zip" . -x "*__pycache__*"
+
+      - name: Collect the release notes
+        run: |
+          awk -v version="${VERSION}" '
+            /^## / { found = ($2 == version); next }
+            found { print }
+          ' CHANGELOG.md > "${RUNNER_TEMP}/notes.md"
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=(--title "${GITHUB_REF_NAME}" --notes-file "${RUNNER_TEMP}/notes.md" --generate-notes --verify-tag)
+          # Versions like 0.2.0b1 are pre-releases.
+          if [[ "${VERSION}" =~ [a-zA-Z] ]]; then
+            flags+=(--prerelease)
+          fi
+          gh release create "${GITHUB_REF_NAME}" "${RUNNER_TEMP}/adaptive_stt.zip" "${flags[@]}"

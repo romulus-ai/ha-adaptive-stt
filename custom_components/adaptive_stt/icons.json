@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "stt": {
+      "adaptive_stt": {
+        "default": "mdi:account-voice"
+      }
+    }
+  }
+}

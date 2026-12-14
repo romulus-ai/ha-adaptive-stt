@@ -1,0 +1,246 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adaptive STT",
+        "description": "Adaptive STT sitzt vor einer deiner Spracherkennungen und senkt hohe Stimmen, etwa Kinderstimmen, ab, bevor sie transkribiert werden. Die Verarbeitung findet vollständig lokal statt.\n\nDie Presets sind experimentelle Startwerte, keine validierten Optimalwerte.",
+        "data": {
+          "name": "Name",
+          "backend": "Spracherkennungs-Backend",
+          "preset": "Preset"
+        },
+        "data_description": {
+          "name": "Name der neuen Spracherkennungs-Entität.",
+          "backend": "Die Engine, die das Audio erhält. Ihre Sprachen, ihre Konfiguration und ihre Zugangsdaten werden weiterverwendet.",
+          "preset": "Wie stark hohe Stimmen verändert werden. Im Expertenmodus stellst du jeden Parameter selbst ein."
+        }
+      },
+      "expert_base": {
+        "title": "Ausgangspunkt für den Expertenmodus",
+        "description": "Wähle, von welchen Werten die Experteneinstellungen ausgehen. Im nächsten Schritt kannst du jeden davon ändern.",
+        "data": {
+          "expert_base": "Ausgehen von"
+        }
+      },
+      "expert": {
+        "title": "Experteneinstellungen",
+        "description": "Tiefere Tonhöhe und tiefere Formanten rücken eine hohe Stimme näher an die Stimmen, mit denen Spracherkennung am besten zurechtkommt. Tonhöhe, Formanten und Sprechgeschwindigkeit werden unabhängig voneinander verändert.",
+        "data": {
+          "processing_mode": "Verarbeitungsmodus",
+          "f0_threshold": "F0-Schwellenwert",
+          "f0_floor": "F0-Analyse-Untergrenze",
+          "f0_ceiling": "F0-Analyse-Obergrenze",
+          "pitch_shift": "Tonhöhenverschiebung (Halbtöne)",
+          "formant_ratio": "Formant-Verhältnis",
+          "duration_factor": "Dauer-Faktor",
+          "normalize_volume": "Lautstärkenormalisierung",
+          "target_rms": "Ziel-RMS",
+          "high_pass": "Hochpassfilter",
+          "low_pass": "Tiefpassfilter",
+          "fallback_to_original": "Fallback auf Originalaudio",
+          "debug_recording": "Debug-Audioaufzeichnung"
+        },
+        "data_description": {
+          "processing_mode": "Adaptiv verarbeitet eine Aufnahme nur, wenn ihre mittlere Tonhöhe den Schwellenwert erreicht. Immer verarbeitet jede Aufnahme. Deaktiviert leitet das Audio unverändert und ungepuffert weiter.",
+          "f0_threshold": "Der adaptive Modus verarbeitet Aufnahmen, deren mediane Grundfrequenz (F0) mindestens diesen Wert hat.",
+          "f0_floor": "Niedrigste Grundfrequenz, nach der die Tonhöhenanalyse sucht.",
+          "f0_ceiling": "Höchste Grundfrequenz, nach der die Tonhöhenanalyse sucht.",
+          "pitch_shift": "Negative Werte machen die Stimme tiefer. Die Sprechgeschwindigkeit bleibt gleich.",
+          "formant_ratio": "Skaliert die Resonanzen des Vokaltrakts. Werte unter 1 lassen eine Stimme größer und erwachsener klingen.",
+          "duration_factor": "Werte über 1 verlangsamen die Sprache, Werte unter 1 beschleunigen sie.",
+          "normalize_volume": "Verarbeitetes Audio auf den Ziel-RMS-Pegel skalieren.",
+          "target_rms": "Pegel, auf den die Lautstärkenormalisierung das Audio skaliert.",
+          "high_pass": "Entfernt aus verarbeitetem Audio alles unterhalb dieser Frequenz. Leer lassen, um den Filter abzuschalten.",
+          "low_pass": "Entfernt aus verarbeitetem Audio alles oberhalb dieser Frequenz. Leer lassen, um den Filter abzuschalten.",
+          "fallback_to_original": "Wenn das Backend bei verarbeitetem Audio fehlschlägt oder keinen Text erkennt, einmalig mit dem Originalaudio wiederholen.",
+          "debug_recording": "Original- und verarbeitetes Audio jeder Anfrage als WAV-Dateien im Ordner adaptive_stt_debug deines Konfigurationsverzeichnisses speichern. Nur zur Fehlersuche einschalten."
+        }
+      },
+      "preview": {
+        "title": "Vorschau",
+        "description": "{chart}\n\nEine Stimme bei **{voice_f0} Hz** landet bei etwa **{adapted_f0} Hz**. Höchste Tonhöhe, die noch im typischen Erwachsenenbereich (bis {adult_max} Hz) landet: **{adult_limit}**.\n\nDie Grafik zeigt die zuletzt von dieser Entität gemessene Stimme oder eine Beispielstimme. Die Bereiche sind grobe Richtwerte.",
+        "menu_options": {
+          "finish": "Speichern",
+          "customize": "Diese Werte im Expertenmodus anpassen",
+          "expert": "Experteneinstellungen ändern",
+          "user": "Anderes Backend oder Preset wählen"
+        }
+      }
+    },
+    "error": {
+      "out_of_range": "Der Wert liegt außerhalb des erlaubten Bereichs.",
+      "threshold_outside_analysis_range": "Der Schwellenwert muss zwischen F0-Analyse-Untergrenze und F0-Analyse-Obergrenze liegen.",
+      "ceiling_too_high_for_sample_rate": "Die Abtastrate des Backends ist für diesen Wert zu niedrig. Wähle einen niedrigeren Wert.",
+      "low_pass_too_high_for_sample_rate": "Die Grenzfrequenz liegt zu nah an der halben Abtastrate des Backends. Wähle einen niedrigeren Wert."
+    },
+    "abort": {
+      "no_backends": "Es wurde keine Spracherkennung gefunden. Richte zuerst eine ein, zum Beispiel Whisper, und versuche es erneut."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Adaptive-STT-Einstellungen",
+        "description": "Wähle die Engine, die das Audio erhält, und wie stark hohe Stimmen verändert werden.",
+        "data": {
+          "backend": "Spracherkennungs-Backend",
+          "preset": "Preset"
+        },
+        "data_description": {
+          "backend": "Die Engine, die das Audio erhält. Ihre Sprachen, ihre Konfiguration und ihre Zugangsdaten werden weiterverwendet.",
+          "preset": "Wie stark hohe Stimmen verändert werden. Im Expertenmodus stellst du jeden Parameter selbst ein."
+        }
+      },
+      "expert_base": {
+        "title": "Ausgangspunkt für den Expertenmodus",
+        "description": "Wähle, von welchen Werten die Experteneinstellungen ausgehen. Im nächsten Schritt kannst du jeden davon ändern.",
+        "data": {
+          "expert_base": "Ausgehen von"
+        }
+      },
+      "expert": {
+        "title": "Experteneinstellungen",
+        "description": "Tiefere Tonhöhe und tiefere Formanten rücken eine hohe Stimme näher an die Stimmen, mit denen Spracherkennung am besten zurechtkommt. Tonhöhe, Formanten und Sprechgeschwindigkeit werden unabhängig voneinander verändert.",
+        "data": {
+          "processing_mode": "Verarbeitungsmodus",
+          "f0_threshold": "F0-Schwellenwert",
+          "f0_floor": "F0-Analyse-Untergrenze",
+          "f0_ceiling": "F0-Analyse-Obergrenze",
+          "pitch_shift": "Tonhöhenverschiebung (Halbtöne)",
+          "formant_ratio": "Formant-Verhältnis",
+          "duration_factor": "Dauer-Faktor",
+          "normalize_volume": "Lautstärkenormalisierung",
+          "target_rms": "Ziel-RMS",
+          "high_pass": "Hochpassfilter",
+          "low_pass": "Tiefpassfilter",
+          "fallback_to_original": "Fallback auf Originalaudio",
+          "debug_recording": "Debug-Audioaufzeichnung"
+        },
+        "data_description": {
+          "processing_mode": "Adaptiv verarbeitet eine Aufnahme nur, wenn ihre mittlere Tonhöhe den Schwellenwert erreicht. Immer verarbeitet jede Aufnahme. Deaktiviert leitet das Audio unverändert und ungepuffert weiter.",
+          "f0_threshold": "Der adaptive Modus verarbeitet Aufnahmen, deren mediane Grundfrequenz (F0) mindestens diesen Wert hat.",
+          "f0_floor": "Niedrigste Grundfrequenz, nach der die Tonhöhenanalyse sucht.",
+          "f0_ceiling": "Höchste Grundfrequenz, nach der die Tonhöhenanalyse sucht.",
+          "pitch_shift": "Negative Werte machen die Stimme tiefer. Die Sprechgeschwindigkeit bleibt gleich.",
+          "formant_ratio": "Skaliert die Resonanzen des Vokaltrakts. Werte unter 1 lassen eine Stimme größer und erwachsener klingen.",
+          "duration_factor": "Werte über 1 verlangsamen die Sprache, Werte unter 1 beschleunigen sie.",
+          "normalize_volume": "Verarbeitetes Audio auf den Ziel-RMS-Pegel skalieren.",
+          "target_rms": "Pegel, auf den die Lautstärkenormalisierung das Audio skaliert.",
+          "high_pass": "Entfernt aus verarbeitetem Audio alles unterhalb dieser Frequenz. Leer lassen, um den Filter abzuschalten.",
+          "low_pass": "Entfernt aus verarbeitetem Audio alles oberhalb dieser Frequenz. Leer lassen, um den Filter abzuschalten.",
+          "fallback_to_original": "Wenn das Backend bei verarbeitetem Audio fehlschlägt oder keinen Text erkennt, einmalig mit dem Originalaudio wiederholen.",
+          "debug_recording": "Original- und verarbeitetes Audio jeder Anfrage als WAV-Dateien im Ordner adaptive_stt_debug deines Konfigurationsverzeichnisses speichern. Nur zur Fehlersuche einschalten."
+        }
+      },
+      "preview": {
+        "title": "Vorschau",
+        "description": "{chart}\n\nEine Stimme bei **{voice_f0} Hz** landet bei etwa **{adapted_f0} Hz**. Höchste Tonhöhe, die noch im typischen Erwachsenenbereich (bis {adult_max} Hz) landet: **{adult_limit}**.\n\nDie Grafik zeigt die zuletzt von dieser Entität gemessene Stimme oder eine Beispielstimme. Die Bereiche sind grobe Richtwerte.",
+        "menu_options": {
+          "finish": "Speichern",
+          "customize": "Diese Werte im Expertenmodus anpassen",
+          "expert": "Experteneinstellungen ändern",
+          "init": "Anderes Backend oder Preset wählen"
+        }
+      }
+    },
+    "error": {
+      "out_of_range": "Der Wert liegt außerhalb des erlaubten Bereichs.",
+      "threshold_outside_analysis_range": "Der Schwellenwert muss zwischen F0-Analyse-Untergrenze und F0-Analyse-Obergrenze liegen.",
+      "ceiling_too_high_for_sample_rate": "Die Abtastrate des Backends ist für diesen Wert zu niedrig. Wähle einen niedrigeren Wert.",
+      "low_pass_too_high_for_sample_rate": "Die Grenzfrequenz liegt zu nah an der halben Abtastrate des Backends. Wähle einen niedrigeren Wert."
+    },
+    "abort": {
+      "no_backends": "Es wurde keine Spracherkennung gefunden. Richte zuerst eine ein, zum Beispiel Whisper, und versuche es erneut."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "gentle": "Sanft (-2 Halbtöne, Formanten × 0,95)",
+        "balanced": "Ausgewogen (-4 Halbtöne, Formanten × 0,85)",
+        "strong": "Stark (-6 Halbtöne, Formanten × 0,75)",
+        "expert": "Expertenmodus"
+      }
+    },
+    "expert_base": {
+      "options": {
+        "current": "Aktuelle Experteneinstellungen",
+        "gentle": "Preset Sanft",
+        "balanced": "Preset Ausgewogen",
+        "strong": "Preset Stark"
+      }
+    },
+    "processing_mode": {
+      "options": {
+        "adaptive": "Adaptiv",
+        "always": "Immer",
+        "disabled": "Deaktiviert"
+      }
+    }
+  },
+  "entity": {
+    "stt": {
+      "adaptive_stt": {
+        "state_attributes": {
+          "backend": {
+            "name": "Backend"
+          },
+          "preset": {
+            "name": "Preset",
+            "state": {
+              "gentle": "Sanft",
+              "balanced": "Ausgewogen",
+              "strong": "Stark",
+              "expert": "Expertenmodus"
+            }
+          },
+          "engine": {
+            "name": "Verarbeitungs-Engine"
+          },
+          "median_f0": {
+            "name": "Mediane Tonhöhe"
+          },
+          "adapted_f0": {
+            "name": "Tonhöhe nach Adaption"
+          },
+          "decision": {
+            "name": "Entscheidung",
+            "state": {
+              "processed": "Verarbeitet",
+              "disabled": "Verarbeitung deaktiviert",
+              "below_threshold": "Unter dem Schwellenwert",
+              "unreliable_f0": "Tonhöhe nicht zuverlässig",
+              "too_short": "Aufnahme zu kurz",
+              "no_change": "Nichts zu ändern",
+              "error": "Verarbeitung fehlgeschlagen",
+              "too_long": "Aufnahme zu lang",
+              "unsupported_format": "Format nicht unterstützt"
+            }
+          },
+          "audio_used": {
+            "name": "Verwendetes Audio",
+            "state": {
+              "original": "Original",
+              "processed": "Verarbeitet"
+            }
+          },
+          "pitch_shift": {
+            "name": "Tonhöhenverschiebung"
+          },
+          "formant_ratio": {
+            "name": "Formant-Verhältnis"
+          },
+          "processing_ms": {
+            "name": "Verarbeitungsdauer"
+          },
+          "stt_ms": {
+            "name": "Spracherkennungsdauer"
+          },
+          "fallback_triggered": {
+            "name": "Fallback ausgelöst"
+          }
+        }
+      }
+    }
+  }
+}

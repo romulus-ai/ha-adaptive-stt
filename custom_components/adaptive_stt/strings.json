@@ -1,0 +1,246 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adaptive STT",
+        "description": "Adaptive STT sits in front of one of your speech-to-text engines and lowers high-pitched voices, such as children's voices, before they are transcribed. All processing happens locally.\n\nThe presets are experimental starting points, not validated optimal values.",
+        "data": {
+          "name": "Name",
+          "backend": "Speech-to-text backend",
+          "preset": "Preset"
+        },
+        "data_description": {
+          "name": "Name of the new speech-to-text entity.",
+          "backend": "The engine that receives the audio. Its languages, its configuration and its credentials are reused.",
+          "preset": "How strongly high-pitched voices are changed. Expert mode lets you set every parameter yourself."
+        }
+      },
+      "expert_base": {
+        "title": "Starting point for expert mode",
+        "description": "Choose the values the expert settings start from. You can change every one of them in the next step.",
+        "data": {
+          "expert_base": "Start from"
+        }
+      },
+      "expert": {
+        "title": "Expert settings",
+        "description": "Lowering pitch and formants moves a high-pitched voice towards the voices speech recognition handles best. Pitch, formants and speaking rate are changed independently of each other.",
+        "data": {
+          "processing_mode": "Processing mode",
+          "f0_threshold": "F0 activation threshold",
+          "f0_floor": "F0 analysis floor",
+          "f0_ceiling": "F0 analysis ceiling",
+          "pitch_shift": "Pitch shift (semitones)",
+          "formant_ratio": "Formant ratio",
+          "duration_factor": "Duration factor",
+          "normalize_volume": "Volume normalization",
+          "target_rms": "Target RMS",
+          "high_pass": "High-pass filter",
+          "low_pass": "Low-pass filter",
+          "fallback_to_original": "Fallback to original audio",
+          "debug_recording": "Debug audio recording"
+        },
+        "data_description": {
+          "processing_mode": "Adaptive processes a recording only if its median pitch reaches the threshold. Always processes every recording. Disabled forwards the audio unchanged and without buffering.",
+          "f0_threshold": "Adaptive mode processes recordings whose median fundamental frequency (F0) is at or above this value.",
+          "f0_floor": "Lowest fundamental frequency the pitch analysis looks for.",
+          "f0_ceiling": "Highest fundamental frequency the pitch analysis looks for.",
+          "pitch_shift": "Negative values lower the voice. The speaking rate stays the same.",
+          "formant_ratio": "Scales the resonances of the vocal tract. Values below 1 make a voice sound larger and more adult.",
+          "duration_factor": "Values above 1 slow speech down, values below 1 speed it up.",
+          "normalize_volume": "Scale processed audio to the target RMS level.",
+          "target_rms": "Level that volume normalization scales the audio to.",
+          "high_pass": "Removes everything below this frequency from processed audio. Leave empty to turn the filter off.",
+          "low_pass": "Removes everything above this frequency from processed audio. Leave empty to turn the filter off.",
+          "fallback_to_original": "If the backend fails or recognizes no text in processed audio, try once more with the original audio.",
+          "debug_recording": "Store the original and the processed audio of every request as WAV files in the folder adaptive_stt_debug of your configuration directory. Leave this off unless you are troubleshooting."
+        }
+      },
+      "preview": {
+        "title": "Preview",
+        "description": "{chart}\n\nA voice at **{voice_f0} Hz** ends up at about **{adapted_f0} Hz**. Highest pitch that still lands in the typical adult range (up to {adult_max} Hz): **{adult_limit}**.\n\nThe chart shows the voice this entity measured last, or an example voice. The ranges are rough reference values.",
+        "menu_options": {
+          "finish": "Save",
+          "customize": "Adjust these values in expert mode",
+          "expert": "Change the expert settings",
+          "user": "Choose another backend or preset"
+        }
+      }
+    },
+    "error": {
+      "out_of_range": "The value is outside the allowed range.",
+      "threshold_outside_analysis_range": "The threshold must lie between the F0 analysis floor and the F0 analysis ceiling.",
+      "ceiling_too_high_for_sample_rate": "The sample rate of the backend is too low for this value. Choose a lower value.",
+      "low_pass_too_high_for_sample_rate": "The cutoff is too close to half the sample rate of the backend. Choose a lower value."
+    },
+    "abort": {
+      "no_backends": "No speech-to-text engine was found. Set one up first, for example Whisper, and try again."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Adaptive STT settings",
+        "description": "Choose the engine that receives the audio and how strongly high-pitched voices are changed.",
+        "data": {
+          "backend": "Speech-to-text backend",
+          "preset": "Preset"
+        },
+        "data_description": {
+          "backend": "The engine that receives the audio. Its languages, its configuration and its credentials are reused.",
+          "preset": "How strongly high-pitched voices are changed. Expert mode lets you set every parameter yourself."
+        }
+      },
+      "expert_base": {
+        "title": "Starting point for expert mode",
+        "description": "Choose the values the expert settings start from. You can change every one of them in the next step.",
+        "data": {
+          "expert_base": "Start from"
+        }
+      },
+      "expert": {
+        "title": "Expert settings",
+        "description": "Lowering pitch and formants moves a high-pitched voice towards the voices speech recognition handles best. Pitch, formants and speaking rate are changed independently of each other.",
+        "data": {
+          "processing_mode": "Processing mode",
+          "f0_threshold": "F0 activation threshold",
+          "f0_floor": "F0 analysis floor",
+          "f0_ceiling": "F0 analysis ceiling",
+          "pitch_shift": "Pitch shift (semitones)",
+          "formant_ratio": "Formant ratio",
+          "duration_factor": "Duration factor",
+          "normalize_volume": "Volume normalization",
+          "target_rms": "Target RMS",
+          "high_pass": "High-pass filter",
+          "low_pass": "Low-pass filter",
+          "fallback_to_original": "Fallback to original audio",
+          "debug_recording": "Debug audio recording"
+        },
+        "data_description": {
+          "processing_mode": "Adaptive processes a recording only if its median pitch reaches the threshold. Always processes every recording. Disabled forwards the audio unchanged and without buffering.",
+          "f0_threshold": "Adaptive mode processes recordings whose median fundamental frequency (F0) is at or above this value.",
+          "f0_floor": "Lowest fundamental frequency the pitch analysis looks for.",
+          "f0_ceiling": "Highest fundamental frequency the pitch analysis looks for.",
+          "pitch_shift": "Negative values lower the voice. The speaking rate stays the same.",
+          "formant_ratio": "Scales the resonances of the vocal tract. Values below 1 make a voice sound larger and more adult.",
+          "duration_factor": "Values above 1 slow speech down, values below 1 speed it up.",
+          "normalize_volume": "Scale processed audio to the target RMS level.",
+          "target_rms": "Level that volume normalization scales the audio to.",
+          "high_pass": "Removes everything below this frequency from processed audio. Leave empty to turn the filter off.",
+          "low_pass": "Removes everything above this frequency from processed audio. Leave empty to turn the filter off.",
+          "fallback_to_original": "If the backend fails or recognizes no text in processed audio, try once more with the original audio.",
+          "debug_recording": "Store the original and the processed audio of every request as WAV files in the folder adaptive_stt_debug of your configuration directory. Leave this off unless you are troubleshooting."
+        }
+      },
+      "preview": {
+        "title": "Preview",
+        "description": "{chart}\n\nA voice at **{voice_f0} Hz** ends up at about **{adapted_f0} Hz**. Highest pitch that still lands in the typical adult range (up to {adult_max} Hz): **{adult_limit}**.\n\nThe chart shows the voice this entity measured last, or an example voice. The ranges are rough reference values.",
+        "menu_options": {
+          "finish": "Save",
+          "customize": "Adjust these values in expert mode",
+          "expert": "Change the expert settings",
+          "init": "Choose another backend or preset"
+        }
+      }
+    },
+    "error": {
+      "out_of_range": "The value is outside the allowed range.",
+      "threshold_outside_analysis_range": "The threshold must lie between the F0 analysis floor and the F0 analysis ceiling.",
+      "ceiling_too_high_for_sample_rate": "The sample rate of the backend is too low for this value. Choose a lower value.",
+      "low_pass_too_high_for_sample_rate": "The cutoff is too close to half the sample rate of the backend. Choose a lower value."
+    },
+    "abort": {
+      "no_backends": "No speech-to-text engine was found. Set one up first, for example Whisper, and try again."
+    }
+  },
+  "selector": {
+    "preset": {
+      "options": {
+        "gentle": "Gentle (-2 semitones, formants × 0.95)",
+        "balanced": "Balanced (-4 semitones, formants × 0.85)",
+        "strong": "Strong (-6 semitones, formants × 0.75)",
+        "expert": "Expert mode"
+      }
+    },
+    "expert_base": {
+      "options": {
+        "current": "Current expert settings",
+        "gentle": "Gentle preset",
+        "balanced": "Balanced preset",
+        "strong": "Strong preset"
+      }
+    },
+    "processing_mode": {
+      "options": {
+        "adaptive": "Adaptive",
+        "always": "Always",
+        "disabled": "Disabled"
+      }
+    }
+  },
+  "entity": {
+    "stt": {
+      "adaptive_stt": {
+        "state_attributes": {
+          "backend": {
+            "name": "Backend"
+          },
+          "preset": {
+            "name": "Preset",
+            "state": {
+              "gentle": "Gentle",
+              "balanced": "Balanced",
+              "strong": "Strong",
+              "expert": "Expert mode"
+            }
+          },
+          "engine": {
+            "name": "Processing engine"
+          },
+          "median_f0": {
+            "name": "Median pitch"
+          },
+          "adapted_f0": {
+            "name": "Pitch after adaptation"
+          },
+          "decision": {
+            "name": "Decision",
+            "state": {
+              "processed": "Processed",
+              "disabled": "Processing disabled",
+              "below_threshold": "Below the threshold",
+              "unreliable_f0": "Pitch not reliable",
+              "too_short": "Recording too short",
+              "no_change": "Nothing to change",
+              "error": "Processing failed",
+              "too_long": "Recording too long",
+              "unsupported_format": "Unsupported format"
+            }
+          },
+          "audio_used": {
+            "name": "Audio used",
+            "state": {
+              "original": "Original",
+              "processed": "Processed"
+            }
+          },
+          "pitch_shift": {
+            "name": "Pitch shift"
+          },
+          "formant_ratio": {
+            "name": "Formant ratio"
+          },
+          "processing_ms": {
+            "name": "Processing time"
+          },
+          "stt_ms": {
+            "name": "Speech-to-text time"
+          },
+          "fallback_triggered": {
+            "name": "Fallback triggered"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+pytest-homeassistant-custom-component==0.13.375
+praat-parselmouth==0.4.7
+ruff==0.17.7
